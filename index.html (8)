@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Universal AI</title>
+            </head>
+            <body>
+                <h1>Ask Universal AI</h1>
+                    <textarea id="user-input" rows="5" cols="50" placeholder="Type your question here..."></textarea><br>
+                        <button onclick="getAIResponse()">Submit</button>
+                            <h2>Response:</h2>
+                                <p id="ai-response"></p>
+
+                                    <script>
+                                            async function getAIResponse() {
+                                                            const userInput = document.getElementById('user-input').value;
+
+                                                                        const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                                                                                            method: 'POST',
+                                                                                                            headers: {
+                                                                                                                                    'Content-Type': 'application/json',
+                                                                                                                                                        'Authorization': `Bearer                                                                                                                                                         'Authorization': `Bearer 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
+                                                                                                            },
+                                                                                                                            body: JSON.stringify({
+                                                                                                                                                    model: "gpt-4", // or the model you prefer
+                                                                                                                                                                        messages: [{ role: "user", content: userInput }]
+                                                                                                                            })
+                                                                        });
+
+                                                                                    const data = await response.json();
+                                                                                                document.getElementById('ai-response').innerText = data.choices[0].message.content;
+                                            }
+                                                </script>
+                                                </body>
+                                                </html>
+
+                                            
+                                                                                                                            })
+                                                                                                            }
+                                                                        })
+                                            }
